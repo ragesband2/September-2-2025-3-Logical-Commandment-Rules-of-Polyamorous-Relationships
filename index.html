@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polyamory Commandments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+            cursor: pointer;
+        }
+        
+        .expanded-content {
+            display: none;
+            position: relative;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+        
+        .expanded-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .commandment-text {
+            transition: all 2s ease-in-out;
+            animation: glowPulse 2s infinite alternate;
+        }
+        
+        @keyframes glowPulse {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%) brightness(100%);
+                text-shadow: 0 0 5px currentColor;
+            }
+            25% {
+                filter: hue-rotate(90deg) saturate(120%) brightness(110%);
+                text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+            }
+            50% {
+                filter: hue-rotate(180deg) saturate(140%) brightness(120%);
+                text-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+            }
+            75% {
+                filter: hue-rotate(270deg) saturate(160%) brightness(130%);
+                text-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+            }
+            100% {
+                filter: hue-rotate(360deg) saturate(180%) brightness(140%);
+                text-shadow: 0 0 25px currentColor, 0 0 50px currentColor;
+            }
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            margin-left: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .voice-indicator.active {
+            opacity: 1;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>3 Logical Commandment Rules of Polyamorous Relationships</h1>
+        <table id="commandmentsTable">
+            <tr data-commandment="1">
+                <td>Hindi kita mahal ex monogamy.</td>
+            </tr>
+            <tr data-commandment="2">
+                <td>Bigamy ng dahil sayo nagca-stage cancer ako isabatas na ang polygamy dito sa pilipinas.</td>
+            </tr>
+            <tr data-commandment="3">
+                <td>Iwan na si ex polygamy tayo matuto ako mangalahati at mangalunya faithful ka dibi ako lang ang pwede magcheat ng mahika at ikaw stay ka sa party...</td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        // Commandment details
+        const commandments = {
+            1: {
+                fullText: "Hindi kita mahal ex monogamy.",
+                imageUrl: "https://picsum.photos/seed/poly1/400/300.jpg"
+            },
+            2: {
+                fullText: "Bigamy ng dahil sayo nagca-stage cancer ako isabatas na ang polygamy dito sa pilipinas.",
+                imageUrl: "https://picsum.photos/seed/poly2/400/300.jpg"
+            },
+            3: {
+                fullText: "Iwan na si ex polygamy tayo matuto ako mangalahati at mangalunya faithful ka dibi ako lang ang pwede magcheat ng mahika at ikaw stay ka sa party kasi kapag naiwan ang isa dapat take note the term boyfriend choice mo yun.. ngayon kapag ang dragon ball egg cell naging ex cell ng iba at malaman ko pa resulta sa DNA test na ex monogamy at iwan si ex bigamy putangina ina mo pakisabi sa kanya hindi kita mahal kasi yung anak ko ako ex tatay sa piling ni kabit ng ex ng ex mo!!!! putang ina bilog tiyan.. kung mahal ako ng anak ko ang aking dugo ay akin... tanga ka hindi kita mahal 1 is to 1 putangina mo!!!!! isabatas dito sa pilipinas polygamy era saludo ako kay bugoy na kokoy 1 is to many pala lahat mga karelasyon ko lahat ng single lahat sila ang akin ay akin kapag taken ang sagot ko hindi kita mahal lalaway ako sa ere kasi magkaiba ang concubinage vs adultery!!!!!",
+                imageUrl: "https://picsum.photos/seed/poly3/400/300.jpg"
+            }
+        };
+
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        // Add click event listeners to table rows
+        document.querySelectorAll('#commandmentsTable tr').forEach(row => {
+            row.addEventListener('click', function() {
+                const commandmentId = this.getAttribute('data-commandment');
+                expandCommandment(commandmentId);
+            });
+        });
+
+        function expandCommandment(id) {
+            const commandment = commandments[id];
+            const row = document.querySelector(`[data-commandment="${id}"]`);
+            
+            // Clear previous expansion if any
+            const existingExpansion = row.nextElementSibling;
+            if (existingExpansion && existingExpansion.classList.contains('expanded-content')) {
+                existingExpansion.remove();
+            }
+            
+            // Create expansion container
+            const expansion = document.createElement('tr');
+            expansion.className = 'expanded-content';
+            
+            // Create content
+            const contentDiv = document.createElement('div');
+            contentDiv.innerHTML = `
+                <div class="commandment-text">${commandment.fullText}</div>
+                <img src="${commandment.imageUrl}" alt="Polyamory Image" class="expanded-image">
+                <span class="voice-indicator"></span>
+            `;
+            
+            expansion.appendChild(contentDiv);
+            row.parentNode.insertBefore(expansion, row.nextSibling);
+            
+            // Start voice synthesis
+            speakText(commandment.fullText);
+        }
+
+        function speakText(text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Split text into smaller chunks if too long
+            const chunkSize = 200;
+            const chunks = [];
+            for (let i = 0; i < text.length; i += chunkSize) {
+                chunks.push(text.substring(i, i + chunkSize));
+            }
+            
+            // Speak each chunk sequentially
+            let currentIndex = 0;
+            function speakNextChunk() {
+                if (currentIndex < chunks.length) {
+                    const utterance = new SpeechSynthesisUtterance(chunks[currentIndex]);
+                    utterance.rate = 0.8; // Slow down for better understanding
+                    utterance.pitch = 1;
+                    
+                    utterance.onend = () => {
+                        currentIndex++;
+                        setTimeout(speakNextChunk, 500); // Small delay between chunks
+                    };
+                    
+                    synth.speak(utterance);
+                    
+                    // Update voice indicator
+                    const voiceIndicator = document.querySelector('.voice-indicator');
+                    if (voiceIndicator) {
+                        voiceIndicator.classList.add('active');
+                    }
+                } else {
+                    // All chunks spoken, remove active state
+                    const voiceIndicator = document.querySelector('.voice-indicator');
+                    if (voiceIndicator) {
+                        voiceIndicator.classList.remove('active');
+                    }
+                }
+            }
+            
+            speakNextChunk();
+        }
+    </script>
+</body>
+</html>
